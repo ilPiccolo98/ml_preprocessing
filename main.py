@@ -3,6 +3,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
 from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
 
 dataset = load_wine()
 
@@ -23,7 +24,7 @@ print(classification_report(y_test, predictions))
 
 scaler = StandardScaler()
 scaled_x_train = scaler.fit_transform(x_train)
-scaled_x_test = scaler.fit_transform(x_test)
+scaled_x_test = scaler.transform(x_test)
 
 scaled_model = LogisticRegression().fit(scaled_x_train, y_train)
 scaled_predictions = scaled_model.predict(scaled_x_test)
@@ -31,3 +32,15 @@ scaled_predictions = scaled_model.predict(scaled_x_test)
 print(f"Accuracy: {accuracy_score(y_test, scaled_predictions)}")
 print(confusion_matrix(y_test, scaled_predictions))
 print(classification_report(y_test, scaled_predictions))
+
+kneighbors_model = KNeighborsClassifier().fit(x_train, y_train)
+kneighbors_predictions = kneighbors_model.predict(x_test)
+print(f"Accuracy: {accuracy_score(y_test, kneighbors_predictions)}")
+print(confusion_matrix(y_test, kneighbors_predictions))
+print(classification_report(y_test, kneighbors_predictions))
+
+scaled_kneighbors_model = KNeighborsClassifier().fit(scaled_x_train, y_train)
+scaled_kneighbors_predictions = kneighbors_model.predict(scaled_x_test)
+print(f"Accuracy: {accuracy_score(y_test, scaled_kneighbors_predictions)}")
+print(confusion_matrix(y_test, scaled_kneighbors_predictions))
+print(classification_report(y_test, scaled_kneighbors_predictions))
